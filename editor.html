@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Game Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Daily editor</h1>
+    <p class="muted">Pick the date, add two photos, cover each face, type the names, then publish.</p>
+    <label>Date these photos go live
+      <input type="date" id="date">
+    </label>
+    <p id="dateNote" class="muted"></p>
+    <div id="photos"></div>
+
+    <div class="toolbar">
+      <div class="row">
+        <button type="button" id="publishBtn">Publish</button>
+        <button type="button" id="testBtn" class="plain">Test</button>
+        <button type="button" id="fileBtn" class="plain">Save as file</button>
+      </div>
+    </div>
+    <p id="status" aria-live="polite"></p>
+
+    <details class="card">
+      <summary>Publishing setup (once)</summary>
+      <p class="muted">Lets the Publish button send your photos to your GitHub site. See README.md for the steps. These are kept only in this browser.</p>
+      <label>GitHub username <input id="owner" autocomplete="off" autocapitalize="off"></label>
+      <label>Repository name <input id="repo" autocomplete="off" autocapitalize="off"></label>
+      <label>Access token <input id="token" type="password" autocomplete="off"></label>
+    </details>
+
+    <details class="card">
+      <summary>Actress name list (for suggestions)</summary>
+      <p class="muted">Gets actresses from Wikidata, a free database. Do this once, then every few months to pick up new names.</p>
+      <button type="button" id="namesBtn">Get the latest names</button>
+      <p id="namesStatus" class="muted" aria-live="polite"></p>
+    </details>
+
+    <details class="card">
+      <summary>Game settings</summary>
+      <div id="settings"></div>
+      <div class="row">
+        <button type="button" id="publishSettingsBtn">Publish settings</button>
+        <button type="button" id="settingsFileBtn" class="plain">Save content.js</button>
+      </div>
+    </details>
+
+    <p><a href="index.html">Go to the game</a></p>
+  </main>
+  <script src="content.js"></script>
+  <script src="shared.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

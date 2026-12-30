@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unveiled</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p id="draftNote" class="note" hidden>Playtest: nothing is recorded. Refresh to try again. <a href="editor.html">Back to editor</a></p>
+    <h1 id="title"></h1>
+    <p id="topic" class="muted"></p>
+    <p id="notice" class="note" hidden></p>
+    <ul id="problems" class="card bad" hidden></ul>
+
+    <section id="game" class="card" hidden>
+      <div class="row muted"><span id="dayLabel"></span><span id="points"></span></div>
+
+      <div id="intro">
+        <p id="rules"></p>
+        <button type="button" id="startBtn">Start photo 1</button>
+      </div>
+
+      <div id="round" hidden>
+        <div class="row"><strong id="roundLabel"></strong><strong id="clock"></strong></div>
+        <progress id="bar" max="1" value="1"></progress>
+        <canvas id="photo" class="photo" aria-label="Mystery photo"></canvas>
+        <p id="feedback" aria-live="polite"></p>
+        <form id="guessForm">
+          <div class="inline">
+            <input id="guess" autocomplete="off" placeholder="Actress's name" aria-label="Your guess" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send">
+            <button>Guess</button>
+          </div>
+        </form>
+        <button type="button" id="nextBtn">Start photo 2</button>
+      </div>
+
+      <div id="result" hidden>
+        <h2 id="verdict"></h2>
+        <div id="recap"></div>
+        <p id="friendResult" class="note" hidden></p>
+        <button type="button" id="shareBtn">Share my result</button>
+        <p id="shareStatus" class="muted" aria-live="polite"></p>
+        <textarea id="shareText" rows="4" readonly hidden></textarea>
+        <p class="muted">Come back tomorrow for two new ones.</p>
+      </div>
+    </section>
+
+    <section id="stats" class="card" hidden>
+      <h2>Your record</h2>
+      <div id="totals" class="totals"></div>
+    </section>
+  </main>
+  <script src="content.js"></script>
+  <script src="shared.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
